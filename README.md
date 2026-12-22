@@ -27,17 +27,18 @@ has the package compiled in. Otherwise `k` builds the package's native
 dependencies with CMake and a C compiler on first use and caches the build
 under `K_HOME`.
 
-To use a particular version, a fork, or a checkout of your own, declare the
-package in the program's root file instead:
+For a project that pins this package, run `k add --name physics kense-labs/k-physics --ref main`
+and `k lock`. Commit both `k.kcl` and `k.lock`.
 
-```klang
-import physics from "../my-physics";
-```
+## Local verification
 
-`k build program.k` links the layer into the executable, and `k
-program.k` runs it in-process. Programs in K's
-[samples](../../samples/README.md) show it in
-use.
+Run `python3 test/api_check.py` and `k test --offline --locked --build --require-tests`.
+The latter runs a native gravity and handle-lifetime test using the package in
+this checkout. A cold machine must first provision the Box3D archive specified
+by URL and SHA-256 in CMakeLists.txt. K's offline mode disables FetchContent
+downloads. If the native cache is empty, configure the generated CMake wrapper
+with its existing build directory and `-DFETCHCONTENT_FULLY_DISCONNECTED=OFF`
+for dependency preparation, then perform the locked offline build.
 
 ## Layout
 

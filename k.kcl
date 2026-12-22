@@ -7,3 +7,4 @@ package {
 toolchain { version = ">=0.8.5" }
 dependencies {}
 build { entry = "physics.k" output = "build" }
+test { directory = "test" }
